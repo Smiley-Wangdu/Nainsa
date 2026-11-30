@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background-color: #FFF5F5;
+    color: #5a3a4a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .scene-container {
+    @apply min-h-screen w-full flex flex-col items-center justify-center relative overflow-hidden;
+  }
+
+  .kawaii-card {
+    @apply bg-white/85 backdrop-blur-md rounded-3xl shadow-[0_10px_30px_rgba(247,184,203,0.25)] border border-soft-rose/30 p-6 sm:p-8;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-soft-rose via-berry-pink to-soft-rose bg-[length:200%_auto] text-white font-fredoka font-semibold
+           px-8 py-3.5 rounded-full shadow-[0_6px_20px_rgba(233,154,180,0.35)] hover:shadow-[0_8px_25px_rgba(233,154,180,0.5)]
+           transition-all duration-300 ease-out hover:scale-[1.03] active:scale-[0.97]
+           focus:outline-none focus:ring-4 focus:ring-soft-rose/40 cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply bg-white/85 backdrop-blur-md text-berry-pink font-fredoka font-semibold border-2 border-soft-rose/70
+           px-6 py-2.5 rounded-full shadow-sm hover:shadow-md
+           transition-all duration-300 ease-out hover:scale-[1.03] active:scale-[0.97]
+           focus:outline-none focus:ring-4 focus:ring-soft-rose/40 cursor-pointer;
+  }
+
+  .heading-1 {
+    @apply font-fredoka text-3xl sm:text-4xl md:text-5xl font-semibold text-berry-pink leading-tight;
+  }
+
+  .heading-2 {
+    @apply font-fredoka text-2xl sm:text-3xl font-semibold text-berry-pink;
+  }
+
+  .text-romantic {
+    @apply font-caveat text-xl sm:text-2xl text-[#5a3a4a] leading-relaxed;
+  }
+
+  .text-body {
+    @apply font-nunito text-base sm:text-lg text-[#5a3a4a]/85 leading-relaxed;
+  }
+}
+
+/* Organic drifting floating hearts */
+.floating-heart {
+  animation: naturalFloat linear infinite;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+@keyframes naturalFloat {
+  0% {
+    transform: translateY(105vh) translateX(0) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  35% {
+    transform: translateY(70vh) translateX(18px) rotate(12deg) scale(1);
+  }
+  65% {
+    transform: translateY(35vh) translateX(-18px) rotate(-10deg) scale(1.05);
+  }
+  88% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-15vh) translateX(8px) rotate(18deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* 3D Flip card with natural spring feel */
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.85s cubic-bezier(0.25, 1, 0.5, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.flip-card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 1.5rem;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* Natural flower bloom animation */
+@keyframes naturalBloom {
+  0% {
+    transform: scale(0.35) rotate(-15deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.08) rotate(4deg);
+    opacity: 0.9;
+  }
+  75% {
+    transform: scale(0.96) rotate(-2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.flower-bloom {
+  animation: naturalBloom 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+}
+
+/* Gentle sway for bloomed flowers */
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  33% {
+    transform: rotate(2.5deg);
+  }
+  66% {
+    transform: rotate(-2.5deg);
+  }
+}
+
+.flower-sway {
+  animation: gentleSway 5s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+/* Heart pop with soft squeeze and burst */
+@keyframes heartPopNatural {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  30% {
+    transform: scale(1.45) rotate(-8deg);
+    opacity: 0.9;
+  }
+  60% {
+    transform: scale(1.6) rotate(6deg);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(0) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+.heart-pop {
+  animation: heartPopNatural 0.45s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+  pointer-events: none;
+}
+
+/* Progress bar smoothly easing */
+.progress-track {
+  background: rgba(247, 184, 203, 0.25);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, #F7B8CB, #E99AB4);
+  border-radius: 999px;
+  transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .flip-card-inner {
+    transition: none;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF5F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #F7B8CB;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E99AB4;
+}
